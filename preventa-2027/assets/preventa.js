@@ -98,6 +98,17 @@
     });
   });
 
+  /* Replay: data-replay = link o ID de un YouTube no listado, o URL de un .mp4. Vacío: queda el aviso «muy pronto» */
+  $$('.rp-player').forEach(function(box){
+    if(box.dataset.poster)box.style.setProperty('--rp-poster','url("'+new URL(box.dataset.poster,location.href).href+'")');
+    var u=(box.dataset.replay||'').trim();if(!u)return;
+    var yt=u.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([\w-]{11})/),el;
+    if(!yt&&/^[\w-]{11}$/.test(u))yt=[u,u];
+    if(yt){el=document.createElement('iframe');el.src='https://www.youtube-nocookie.com/embed/'+yt[1]+'?rel=0&modestbranding=1&playsinline=1';
+      el.title='Replay de la Masterclass La calma se contagia';el.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');el.setAttribute('allowfullscreen','');el.setAttribute('referrerpolicy','strict-origin-when-cross-origin');}
+    else{el=document.createElement('video');el.controls=true;el.playsInline=true;el.preload='metadata';el.src=u;if(box.dataset.poster)el.poster=box.dataset.poster;el.setAttribute('aria-label','Replay de la Masterclass La calma se contagia');}
+    box.innerHTML='';box.appendChild(el);box.classList.add('is-live');});
+
   /* Testimonios en video: clic para reproducir, con sonido y subtítulos */
   $$('.vplayer').forEach(function(box){var v=$('video',box),b=$('.vplay',box);if(!v)return;
     if(b)b.addEventListener('click',function(){hush(v);box.classList.add('playing');
