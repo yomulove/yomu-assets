@@ -98,6 +98,9 @@
     });
   });
 
+  /* Elementos con fecha de cierre (data-hasta, ISO en UTC): se quitan solos cuando pasa la fecha; si no, se muestran */
+  $$('[data-hasta]').forEach(function(el){var t=Date.parse(el.dataset.hasta);if(!isNaN(t)&&Date.now()>t)el.parentNode.removeChild(el);else el.classList.add('vigente');});
+
   /* Replay: data-replay = link o ID de un YouTube no listado, o URL de un .mp4. Vacío: queda el aviso «muy pronto» */
   $$('.rp-player').forEach(function(box){
     if(box.dataset.poster)box.style.setProperty('--rp-poster','url("'+new URL(box.dataset.poster,location.href).href+'")');

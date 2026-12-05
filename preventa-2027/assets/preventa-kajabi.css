@@ -1055,96 +1055,130 @@ picture img,.photo img{width:100%;height:100%;object-fit:cover}
 @media (max-width:399px){.q .who img.pro-mini{width:40px;height:40px}}
 @media (min-width:768px){.q .who img.pro-mini{width:48px;height:48px}}
 
-/* ═════ REPLAY DE LA MASTERCLASS (/replay-calma, 2026-12-05) ═════
-   Misma estética del hero de evento de la Masterclass; el video del replay es el protagonista. */
+/* ═════ REPLAY DE LA MASTERCLASS (/replay-calma) · versión de venta (2026-12-05) ═════
+   El replay es el gancho; la tarjeta de oferta se ve en la primera pantalla (al lado en desktop, bajo el video en celular). */
 .rp-bar{position:sticky}
-.rp-hero{padding:16px 0 56px}
-.rp-grid{display:grid;gap:20px}
-.rp-hero .mc-head{margin-bottom:12px}
+/* Bono con fecha de cierre: oculto hasta que preventa.js confirme que sigue vigente (sin saltos antes del lunes 7) */
+[data-hasta]{visibility:hidden}
+[data-hasta].vigente{visibility:visible}
+.rp-hero{padding:12px 0 40px}
+.rp-grid{display:grid;gap:14px}
+.rp-hero .mc-head{margin-bottom:8px}
 .rp-hero .sub{max-width:46ch}
-.rp-player{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:var(--wine-800);box-shadow:0 30px 60px -28px rgba(62,26,51,.6);isolation:isolate}
+.rp-player{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:var(--wine-800);box-shadow:0 30px 60px -28px rgba(62,26,51,.6);isolation:isolate}
 .rp-player iframe,.rp-player video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 .rp-player:not(.is-live)::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--rp-poster,none) center 30%/cover no-repeat;filter:saturate(.7) blur(2px);transform:scale(1.04)}
 .rp-player:not(.is-live)::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(92,44,72,.62) 0%,rgba(67,32,58,.84) 100%)}
-.rp-soon{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px 22px;color:#FFF6EC}
-.rp-soon-ico{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:rgba(255,246,236,.16);border:1.5px solid rgba(255,214,138,.75);margin-bottom:12px}
-.rp-soon-ico svg{width:24px;height:24px;fill:var(--yellow);margin-left:3px}
-.rp-soon-t{font-size:clamp(17px,4.6vw,26px);font-weight:400;line-height:1.25;max-width:22ch;text-wrap:balance}
-.rp-soon-s{margin-top:8px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow)}
-.rp-bottom{display:grid;gap:4px}
-.rp-hero .mc-hosts{margin-top:0}
+.rp-soon{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px 22px;color:#FFF6EC}
+.rp-soon-ico{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:rgba(255,246,236,.16);border:1.5px solid rgba(255,214,138,.75);margin-bottom:10px}
+.rp-soon-ico svg{width:22px;height:22px;fill:var(--yellow);margin-left:3px}
+.rp-soon-t{font-size:clamp(16px,4.4vw,24px);font-weight:400;line-height:1.25;max-width:22ch;text-wrap:balance}
+.rp-hasta{margin-top:8px;font-size:13px;line-height:1.4;color:var(--wine-800);text-align:center}
+/* Tarjeta de oferta */
+.rp-oferta{position:relative;background:var(--white);border-radius:22px;padding:18px 18px 16px;box-shadow:0 26px 54px -30px rgba(62,26,51,.55);border-top:5px solid var(--wine-700)}
+.rp-of-k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--wine-600);line-height:1.35}
+.rp-of-pre{margin-top:4px;font-size:15px;font-weight:600;color:var(--wine-800)}
+.rp-of-price{margin-top:4px;font-size:20px;font-weight:300;color:var(--ink);line-height:1.2}
+.rp-of-price b{font-size:34px;font-weight:400;color:var(--wine-700);letter-spacing:-.02em}
+.rp-of-list{list-style:none;display:grid;gap:6px;margin:10px 0 12px}
+.rp-of-list li{display:flex;align-items:flex-start;gap:8px;font-size:14.5px;line-height:1.4;color:var(--ink-soft)}
+.rp-of-bono{background:#FFF3D6;border-radius:12px;padding:7px 10px;color:var(--wine-800)!important;font-weight:600}
+.rp-of-bono>span:first-child{flex:none;font-size:16px;line-height:1.2}
+.rp-of-dot{flex:none;width:9px;height:9px;margin:.42em 4px 0 4px;background:var(--gold);transform:rotate(45deg);border-radius:2px}
+.rp-oferta .btn{width:100%;display:flex;min-height:52px}
+.rp-of-call{display:block;margin-top:10px;text-align:center;font-size:15px;font-weight:600;color:var(--wine-700);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
 @media (max-width:759px){
-  .rp-hero h1{font-size:clamp(38px,11vw,46px)}
-  .rp-hero .sub{font-size:16px;line-height:1.5}
-  .rp-hero .mc-hosts-lbl{display:inline;font-size:inherit}
-  .rp-player{margin-inline:calc(var(--pad)*-.5);border-radius:18px}
-  .rp-soon-ico{width:48px;height:48px;margin-bottom:10px}
-  .rp-soon-s{font-size:11px}
+  .rp-hero .mc-head{gap:10px;margin-bottom:6px}
+  .rp-hero h1{font-size:clamp(30px,8.6vw,36px)}
+  .rp-hero h1 span{display:inline}
+  .rp-hero .sub{display:none}
+  .rp-player{margin-inline:calc(var(--pad)*-.5);border-radius:16px}
+  .rp-hasta{font-size:12px;margin-top:6px}
+  .rp-grid{gap:10px}
 }
 @media (min-width:1000px){
-  .rp-hero{padding:44px 0 88px}
-  .rp-grid{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);grid-template-rows:auto auto;column-gap:52px;row-gap:22px;align-items:center}
-  .rp-top{grid-column:1;grid-row:1;align-self:end}
-  .rp-bottom{grid-column:1;grid-row:2;align-self:start;gap:8px}
-  .rp-player{grid-column:2;grid-row:1/3}
-  .rp-hero h1{font-size:clamp(50px,4.8vw,70px)}
-  .rp-soon-ico{width:76px;height:76px;margin-bottom:16px}
-  .rp-soon-ico svg{width:30px;height:30px}
+  .rp-hero{padding:28px 0 64px}
+  .rp-grid{grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto auto;column-gap:40px;row-gap:18px;align-items:start}
+  .rp-top{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;column-gap:36px;align-items:end}
+  .rp-top .mc-head{grid-column:1/-1}
+  .rp-top h1{font-size:clamp(44px,4.2vw,60px)}
+  .rp-top h1 span{display:inline}
+  .rp-top .sub{margin:0 0 6px;font-size:16px;line-height:1.5}
+  .rp-media{grid-column:1;grid-row:2}
+  .rp-oferta{grid-column:2;grid-row:2;padding:26px 26px 22px}
+  .rp-of-price b{font-size:40px}
+  .rp-of-list li{font-size:15px}
+  .rp-soon-ico{width:68px;height:68px;margin-bottom:14px}
+  .rp-soon-ico svg{width:28px;height:28px}
+  .rp-hasta{text-align:left;font-size:14px}
+  .rp-hero .mc-head{display:flex;align-items:center}
+  .rp-hero .mc-head .eyebrow{margin-top:0}
 }
 @media (min-width:760px) and (max-width:999px){.rp-hero .mc-head{display:flex}.rp-hero .mc-head .eyebrow{margin-top:0}}
 
-/* Lo que vivimos juntos: 4 tarjetas con el contenido de la Masterclass + invitados */
-.rp-ideas{list-style:none;display:grid;gap:16px;margin-top:34px}
-.rp-ideas>li{position:relative;background:var(--cream);border-radius:var(--r);padding:26px 22px 24px;overflow:hidden}
-.rp-kick{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--wine-600)}
-.rp-ideas h3{margin-top:8px;font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.28;color:var(--wine-700)}
-.rp-ideas p:not(.rp-kick):not(.src){margin-top:12px;font-size:17px;line-height:1.55;color:var(--ink-soft)}
-.rp-ideas .src{margin-top:10px;font-size:13px;color:var(--ink-mute)}
-.rp-steps{list-style:none;display:flex;gap:10px;margin-top:16px}
-.rp-steps li{flex:1;display:grid;justify-items:center;gap:4px;padding:12px 6px;background:var(--white);border-radius:16px}
-.rp-steps b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--wine-700);color:var(--yellow);font-size:22px;font-weight:700}
-.rp-steps span{font-size:14px;font-weight:600;color:var(--wine-800)}
-.rp-puntos{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;counter-reset:pt}
-.rp-puntos li{counter-increment:pt;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;background:var(--white);border-radius:999px;font-size:15px;font-weight:600;color:var(--wine-800)}
-.rp-puntos li::before{content:counter(pt);flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--yellow);color:var(--wine-800);font-size:14px;font-weight:700}
-.rp-dato{display:flex;align-items:baseline;gap:10px;margin-top:14px;color:var(--wine-700)}
-.rp-ideas .rp-dato{margin-top:14px}
-.rp-dato b{font-size:64px;font-weight:200;line-height:1;letter-spacing:-.03em}
-.rp-dato span{font-size:18px;font-weight:600}
-.rp-song{margin-top:16px}
-.rp-song .vplayer{border-radius:16px}
-.rp-invitados{display:flex;align-items:center;gap:14px;margin-top:26px;padding:16px 20px;border-radius:var(--r);background:var(--cream-2)}
-.rp-invitados p{font-size:16px;line-height:1.5;color:var(--ink-soft)}
-.rp-invitados b{color:var(--wine-800);font-weight:600}
+/* Bono integrado en Precios, arriba de los planes */
+.rp-bono{display:grid;max-width:980px;margin:34px auto 0;background:var(--white);border-radius:24px;overflow:hidden;box-shadow:0 26px 54px -36px rgba(62,26,51,.45);border:2px solid var(--yellow)}
+.rp-bono-photo{aspect-ratio:16/9}
+.rp-bono-photo img{object-position:50% 40%}
+.rp-bono-body{position:relative;padding:24px 20px 22px}
+.rp-bono-tag{position:absolute;top:-16px;left:20px;background:var(--yellow);color:var(--wine-800);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-radius:999px;box-shadow:0 10px 20px -12px rgba(92,44,72,.6)}
+.rp-bono .eyebrow{margin:6px 0 6px}
+.rp-bono-h{font-size:clamp(24px,6vw,32px);font-weight:300;line-height:1.15;color:var(--wine-700)}
+.rp-bono-txt{margin-top:10px;font-size:16px;line-height:1.55;color:var(--ink-soft)}
+.rp-bono-txt b{color:var(--ink);font-weight:600}
+.rp-bono-list{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px}
+.rp-bono-list li{position:relative;padding-left:22px;font-size:15px;font-weight:600;color:var(--ink)}
+.rp-bono-list li::before{content:"";position:absolute;left:2px;top:.5em;width:10px;height:10px;background:var(--gold);transform:rotate(45deg);border-radius:2px}
 @media (min-width:860px){
-  .rp-ideas{grid-template-columns:1fr 1fr;gap:22px}
-  .rp-ideas>li{padding:32px 30px}
-  .rp-invitados{justify-content:center;margin-top:30px}
-  .rp-invitados p{font-size:17px}
+  .rp-bono{grid-template-columns:300px 1fr;align-items:stretch}
+  .rp-bono-photo{aspect-ratio:auto;min-height:100%}
+  .rp-bono-body{padding:30px 34px}
+  .rp-bono-tag{position:static;display:inline-block;margin-bottom:8px}
 }
 
-/* Bono de acción rápida */
-.rp-bono{display:grid;background:var(--white);border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(62,26,51,.45)}
-.rp-bono-photo{aspect-ratio:4/3}
-.rp-bono-photo img{object-position:50% 45%}
-.rp-bono-body{position:relative;padding:28px 22px 30px}
-.rp-bono-tag{position:absolute;top:-17px;left:22px;background:var(--yellow);color:var(--wine-800);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:8px 16px;border-radius:999px;box-shadow:0 10px 20px -12px rgba(92,44,72,.6)}
-.rp-bono .eyebrow{margin:6px 0 10px}
-.rp-bono .h2{font-size:clamp(28px,7vw,42px);color:var(--wine-700)}
-.rp-bono-txt{margin-top:16px;font-size:17px;line-height:1.6;color:var(--ink-soft)}
-.rp-bono-txt b{color:var(--ink);font-weight:600}
-.rp-bono-list{list-style:none;display:grid;gap:10px;margin:20px 0 26px}
-.rp-bono-list li{position:relative;padding-left:30px;font-size:17px;font-weight:500;color:var(--ink)}
-.rp-bono-list li::before{content:"";position:absolute;left:4px;top:.5em;width:11px;height:11px;background:var(--gold);transform:rotate(45deg);border-radius:2px}
-@media (min-width:860px){
-  .rp-bono{grid-template-columns:.9fr 1.1fr;align-items:stretch}
-  .rp-bono-photo{aspect-ratio:auto;min-height:100%}
-  .rp-bono-body{padding:52px 52px 50px}
-  .rp-bono-tag{position:static;display:inline-block;margin-bottom:10px}
-}
-.rp-bottom>*{grid-row:auto!important}
+/* La Certificación en un vistazo */
+.rp-vistazo{list-style:none;display:grid;gap:12px;margin-top:30px}
+.rp-vistazo>li{display:flex;align-items:flex-start;gap:14px;background:var(--cream);border-radius:18px;padding:16px 18px}
+.rp-vistazo .ico{width:50px;height:50px;background:var(--white)}
+.rp-vistazo h3{font-size:18px;font-weight:600;letter-spacing:-.01em;color:var(--wine-700);line-height:1.3}
+.rp-vistazo p{margin-top:3px;font-size:15.5px;line-height:1.5;color:var(--ink-soft)}
+.rp-vz-gente .mc-hosts-pics img{width:42px;height:42px}
+.rp-vz-cta{margin-top:26px;text-align:center}
+@media (min-width:760px){.rp-vistazo{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.rp-vistazo{grid-template-columns:repeat(3,1fr);gap:16px}.rp-vistazo>li{padding:20px}}
+
 .rp-blk{display:block}
 @media (min-width:1000px){.rp .quotes .q-nav{display:none}}
+/* Replay en celular: compacto para que la tarjeta de oferta y su botón entren en la primera pantalla */
+@media (max-width:759px){
+  .rp-hero{padding-top:8px}
+  .rp-hero .mc-logo{display:none}
+  .rp-hero .mc-head{margin-bottom:2px}
+  .rp-hero .eyebrow.mc-pill{padding:0;background:none;box-shadow:none;color:var(--wine-600);font-size:11px;letter-spacing:.12em}
+  .rp-hero h1{font-size:clamp(28px,8vw,33px);line-height:1.1}
+  .rp-grid{gap:8px}
+  .rp-hasta{margin-top:5px}
+  .rp-oferta{padding:13px 14px 12px;border-radius:18px;border-top-width:4px}
+  .rp-of-k{font-size:11px;letter-spacing:.06em}
+  .rp-of-pre{margin-top:2px;font-size:14px}
+  .rp-of-price{margin-top:2px;font-size:17px}
+  .rp-of-price b{font-size:28px}
+  .rp-of-list{gap:4px;margin:7px 0 9px}
+  .rp-of-list li{font-size:13.5px;line-height:1.35}
+  .rp-of-bono{padding:6px 9px}
+  .rp-oferta .btn{min-height:48px;padding-block:10px}
+  .rp-of-call{margin-top:8px;font-size:14px}
+}
+/* Replay en desktop: la tarjeta de oferta ocupa la columna derecha desde arriba (al lado del título y del video) */
+@media (min-width:1000px){
+  .rp-top{grid-column:1;grid-row:1;display:block}
+  .rp-top .mc-head,.rp-top h1,.rp-top .sub{grid-row:auto!important}
+  .rp-top .sub{margin-top:10px;max-width:60ch}
+  .rp-media{grid-column:1;grid-row:2}
+  .rp-oferta{grid-column:2;grid-row:1/3;align-self:center;position:sticky;top:76px}
+}
+/* Replay en celulares chicos (iPhone SE): el botón de la tarjeta también entra en la primera pantalla */
+@media (max-width:359px){ .rp-hero .rp-player{margin-inline:0} .rp-oferta .btn{white-space:nowrap;letter-spacing:.06em;font-size:15px} .rp-hero h1{font-size:24.5px} .rp-hero h1 span{white-space:nowrap} .rp-grid{gap:6px} .rp-hasta{font-size:11px;margin-top:4px} .rp-oferta{padding:11px 12px 10px} .rp-of-k{font-size:10px} .rp-of-pre{font-size:13.5px;line-height:1.3} .rp-of-price{font-size:15px} .rp-of-price b{font-size:25px} .rp-of-list{margin:6px 0 8px} .rp-of-list li{font-size:13px} .rp-oferta .btn{min-height:46px} }
 
 /* Kajabi: sin menú ni pie de la plataforma */
 #section-header,#section-footer,.announcements{display:none!important}
