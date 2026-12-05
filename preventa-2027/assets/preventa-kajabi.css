@@ -1192,6 +1192,52 @@ picture img,.photo img{width:100%;height:100%;object-fit:cover}
 @media (min-width:1000px){.rp-play{gap:12px;padding:8px 22px 8px 8px;font-size:17px}.rp-play-ico{width:48px;height:48px}.rp-play-ico svg{width:21px;height:21px}}
 @media (max-width:359px){.rp-play{left:4.5%;bottom:5%;padding:3px}.rp-play-t{display:none}.rp-play-ico{width:30px;height:30px}}
 
+/* ═════ Replay · ajustes 2026-12-05 (tarde) ═════ */
+/* Hero: la línea de las anfitrionas va completa en su propio renglón */
+.rp-con{display:block;margin-top:4px}
+@media (min-width:1000px){.rp-con{white-space:nowrap}}
+/* Encabezado de precios */
+.rp-inv-sep{display:none}
+.rp-inv-hasta{display:block;margin-top:.4em;font-size:.48em;font-weight:400;letter-spacing:0;color:var(--wine-600)}
+/* El regalo: Del Caos a la Calma, con mockup del curso y desplegable */
+.rp-regalo{display:grid;max-width:1000px;margin:34px auto 0;background:var(--white);border-radius:24px;overflow:hidden;box-shadow:0 26px 54px -36px rgba(62,26,51,.45);border:2px solid var(--yellow)}
+.rp-regalo-mock{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 30px 24px;background:linear-gradient(160deg,#FFF3D6 0%,#F7E6EE 100%)}
+.rp-mock-screen{width:100%;max-width:420px;padding:7px 7px 9px;background:#2E1B28;border-radius:12px 12px 3px 3px;box-shadow:0 18px 30px -18px rgba(62,26,51,.7)}
+.rp-mock-screen img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:3px}
+.rp-mock-base{position:relative;width:112%;max-width:470px;height:11px;background:linear-gradient(180deg,#EFE4EA 0%,#CDB9C5 100%);border-radius:0 0 14px 14px;box-shadow:0 10px 16px -10px rgba(62,26,51,.6)}
+.rp-mock-base::before{content:"";position:absolute;left:50%;top:0;width:70px;height:5px;margin-left:-35px;background:#BFA9B6;border-radius:0 0 6px 6px}
+.rp-regalo-body{padding:22px 20px 20px}
+.rp-regalo-h{display:inline-block;padding:7px 14px;border-radius:14px;background:var(--yellow);color:var(--wine-800);font-size:15px;font-weight:700;line-height:1.35;letter-spacing:.01em}
+.rp-regalo-name{margin-top:12px;font-size:clamp(30px,7.4vw,40px);font-weight:300;line-height:1.08;letter-spacing:-.01em;color:var(--wine-700)}
+.rp-regalo-txt{margin-top:10px;font-size:16px;line-height:1.55;color:var(--ink-soft)}
+.rp-regalo-txt b{color:var(--ink);font-weight:600}
+.rp-regalo-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px}
+.rp-regalo-chips li{position:relative;padding-left:22px;font-size:15px;font-weight:600;color:var(--ink)}
+.rp-regalo-chips li::before{content:"";position:absolute;left:2px;top:.5em;width:10px;height:10px;background:var(--gold);transform:rotate(45deg);border-radius:2px}
+.rp-regalo-mas{margin-top:16px;border-top:1px solid var(--line)}
+.rp-regalo-mas summary{list-style:none;display:inline-flex;align-items:center;gap:10px;padding:14px 0 4px;font-size:16px;font-weight:600;color:var(--wine-700);cursor:pointer}
+.rp-regalo-mas summary::-webkit-details-marker{display:none}
+.rp-regalo-mas summary::after{content:"+";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#F4E4EC;font-size:18px;font-weight:400;line-height:1;transition:transform .3s}
+.rp-regalo-mas[open] summary::after{transform:rotate(45deg)}
+.rp-regalo-det{padding-top:8px}
+.rp-regalo-det>p{font-size:15px;line-height:1.55;color:var(--ink-soft)}
+.rp-modulos{list-style:none;counter-reset:mod;display:grid;gap:10px;margin-top:12px}
+.rp-modulos li{counter-increment:mod;position:relative;padding:12px 14px 12px 50px;background:var(--cream);border-radius:14px;font-size:15px;line-height:1.5;color:var(--ink-soft)}
+.rp-modulos li::before{content:counter(mod);position:absolute;left:12px;top:11px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--wine-700);color:#FFF6EC;font-size:14px;font-weight:600}
+.rp-modulos b{color:var(--wine-800);font-weight:600}
+@media (min-width:860px){
+  .rp-regalo{grid-template-columns:400px 1fr;align-items:stretch}
+  .rp-regalo-mock{padding:36px 34px}
+  .rp-regalo-body{padding:30px 34px 26px}
+}
+/* Así es la Certificación: cinco ítems; el del equipo, más ancho y con sus cuatro fotos arriba */
+.rp-vistazo{grid-auto-flow:dense}
+.rp-vz-gente{flex-direction:column;gap:10px!important}
+@media (min-width:760px){.rp-vz-gente{grid-column:span 2}}
+@media (min-width:1000px){.rp-vz-gente{flex-direction:row;align-items:center;gap:18px!important}.rp-vz-gente .mc-hosts-pics img{width:52px;height:52px}}
+@media (max-width:359px){.rp-of-list li{font-size:12.5px;line-height:1.3}.rp-of-bono{padding:5px 8px}.rp-of-pre{font-size:13px;line-height:1.25}}
+@media (max-width:359px){.rp-of-list{margin:5px 0 7px;gap:3px}.rp-oferta .btn{min-height:44px;padding-block:8px}.rp-hasta{line-height:1.3}.rp-of-price{margin-top:0}}
+
 /* Kajabi: sin menú ni pie de la plataforma */
 #section-header,#section-footer,.announcements{display:none!important}
 body{background:#fff}
