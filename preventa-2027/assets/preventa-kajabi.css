@@ -1093,17 +1093,35 @@ picture img,.photo img{width:100%;height:100%;object-fit:cover}
 }
 @media (min-width:760px) and (max-width:999px){.rp-hero .mc-head{display:flex}.rp-hero .mc-head .eyebrow{margin-top:0}}
 
-/* Tres ideas clave */
-.rp-ideas{list-style:none;display:grid;gap:16px;margin-top:34px;counter-reset:none}
+/* Lo que vivimos juntos: 4 tarjetas con el contenido de la Masterclass + invitados */
+.rp-ideas{list-style:none;display:grid;gap:16px;margin-top:34px}
 .rp-ideas>li{position:relative;background:var(--cream);border-radius:var(--r);padding:26px 22px 24px;overflow:hidden}
-.rp-ideas>li>.ico{width:56px;height:56px;background:var(--white)}
-.rp-n{position:absolute;top:14px;right:20px;font-size:44px;font-weight:200;line-height:1;color:var(--wine);opacity:.5;letter-spacing:-.02em}
-.rp-ideas h3{margin-top:16px;font-size:21px;font-weight:600;letter-spacing:-.01em;line-height:1.3;color:var(--wine-700)}
-.rp-ideas p{margin-top:10px;font-size:17px;line-height:1.55;color:var(--ink-soft)}
-.rp-pilares{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.rp-pilares li{display:flex;align-items:center;gap:6px;padding:4px 12px 4px 4px;border-radius:999px;background:var(--white);font-size:13px;font-weight:600;color:var(--wine-800)}
-.rp-pilares .ico{width:28px;height:28px;padding:2px;background:var(--halo)}
-@media (min-width:860px){.rp-ideas{grid-template-columns:repeat(3,1fr);gap:22px}.rp-ideas>li{padding:30px 28px}}
+.rp-kick{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--wine-600)}
+.rp-ideas h3{margin-top:8px;font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.28;color:var(--wine-700)}
+.rp-ideas p:not(.rp-kick):not(.src){margin-top:12px;font-size:17px;line-height:1.55;color:var(--ink-soft)}
+.rp-ideas .src{margin-top:10px;font-size:13px;color:var(--ink-mute)}
+.rp-steps{list-style:none;display:flex;gap:10px;margin-top:16px}
+.rp-steps li{flex:1;display:grid;justify-items:center;gap:4px;padding:12px 6px;background:var(--white);border-radius:16px}
+.rp-steps b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--wine-700);color:var(--yellow);font-size:22px;font-weight:700}
+.rp-steps span{font-size:14px;font-weight:600;color:var(--wine-800)}
+.rp-puntos{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;counter-reset:pt}
+.rp-puntos li{counter-increment:pt;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;background:var(--white);border-radius:999px;font-size:15px;font-weight:600;color:var(--wine-800)}
+.rp-puntos li::before{content:counter(pt);flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--yellow);color:var(--wine-800);font-size:14px;font-weight:700}
+.rp-dato{display:flex;align-items:baseline;gap:10px;margin-top:14px;color:var(--wine-700)}
+.rp-ideas .rp-dato{margin-top:14px}
+.rp-dato b{font-size:64px;font-weight:200;line-height:1;letter-spacing:-.03em}
+.rp-dato span{font-size:18px;font-weight:600}
+.rp-song{margin-top:16px}
+.rp-song .vplayer{border-radius:16px}
+.rp-invitados{display:flex;align-items:center;gap:14px;margin-top:26px;padding:16px 20px;border-radius:var(--r);background:var(--cream-2)}
+.rp-invitados p{font-size:16px;line-height:1.5;color:var(--ink-soft)}
+.rp-invitados b{color:var(--wine-800);font-weight:600}
+@media (min-width:860px){
+  .rp-ideas{grid-template-columns:1fr 1fr;gap:22px}
+  .rp-ideas>li{padding:32px 30px}
+  .rp-invitados{justify-content:center;margin-top:30px}
+  .rp-invitados p{font-size:17px}
+}
 
 /* Bono de acción rápida */
 .rp-bono{display:grid;background:var(--white);border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(62,26,51,.45)}
