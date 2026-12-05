@@ -1237,6 +1237,11 @@ picture img,.photo img{width:100%;height:100%;object-fit:cover}
 @media (min-width:1000px){.rp-vz-gente{flex-direction:row;align-items:center;gap:18px!important}.rp-vz-gente .mc-hosts-pics img{width:52px;height:52px}}
 @media (max-width:359px){.rp-of-list li{font-size:12.5px;line-height:1.3}.rp-of-bono{padding:5px 8px}.rp-of-pre{font-size:13px;line-height:1.25}}
 @media (max-width:359px){.rp-of-list{margin:5px 0 7px;gap:3px}.rp-oferta .btn{min-height:44px;padding-block:8px}.rp-hasta{line-height:1.3}.rp-of-price{margin-top:0}}
+/* Replay: «Quiero inscribirme» lleva a los planes; margen para la barra fija (más alta en celular) y la etiqueta «Mayor ahorro» */
+.rp #planes{scroll-margin-top:40px}
+.rp-inv-hasta{font-size:.42em;line-height:1.35}
+@media (max-width:359px){.rp-bar .bar-short{font-size:11.5px;line-height:1.28}.rp-bar .bar-btn{padding-inline:12px;font-size:11.5px}.rp-of-bono span:last-child{font-size:12px;line-height:1.28}.rp-of-k{font-size:9px;letter-spacing:.02em}}
+@media (max-width:359px){.rp-grid{gap:4px}.rp-hasta{margin-top:3px;line-height:1.25}.rp-oferta{padding-top:9px}.rp-of-pre{margin-top:1px}}
 
 /* Kajabi: sin menú ni pie de la plataforma */
 #section-header,#section-footer,.announcements{display:none!important}
