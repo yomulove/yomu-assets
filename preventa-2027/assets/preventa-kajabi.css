@@ -1058,7 +1058,7 @@ picture img,.photo img{width:100%;height:100%;object-fit:cover}
 /* ═════ REPLAY DE LA MASTERCLASS (/replay-calma) · versión de venta (2026-12-05) ═════
    El replay es el gancho; la tarjeta de oferta se ve en la primera pantalla (al lado en desktop, bajo el video en celular). */
 .rp-bar{position:sticky}
-/* Bono con fecha de cierre: oculto hasta que preventa.js confirme que sigue vigente (sin saltos antes del lunes 7) */
+/* Bono con fecha de cierre: oculto hasta que preventa.js confirme que sigue vigente (sin saltos antes de la fecha de cierre) */
 [data-hasta]{visibility:hidden}
 [data-hasta].vigente{visibility:visible}
 .rp-hero{padding:12px 0 40px}
@@ -1254,6 +1254,22 @@ picture img,.photo img{width:100%;height:100%;object-fit:cover}
 .pv-regalo-ico{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--yellow);font-size:17px;line-height:1}
 .pv-regalo--inv{max-width:640px;margin:26px auto 0;text-align:left}
 @media (max-width:359px){.bar-regalo{font-size:11.5px;line-height:1.28}.bar-regalo~.bar-btn{padding-inline:11px;font-size:11px}}
+
+/* «Tu regalo» (Preventa y Replay): sección con video de Wistia; vence sola con data-hasta como el resto del regalo */
+.rg{background:linear-gradient(160deg,#FFF3D6 0%,#F7E6EE 100%);border-block:2px solid var(--yellow);scroll-margin-top:12px}
+.rg-grid{display:grid;gap:30px}
+.rg-h{max-width:none;color:var(--ink)}
+.rg-name{display:block;color:var(--wine)}
+.rg-lead{margin-top:16px;font-size:18px;line-height:1.6;color:var(--ink-soft);max-width:56ch}
+.rg-k{margin-top:24px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--wine-700)}
+.rg-list{list-style:none;display:grid;gap:10px;margin-top:12px}
+.rg-list li{position:relative;padding-left:30px;font-size:17px;line-height:1.5;color:var(--ink)}
+.rg-list li::before{content:"";position:absolute;left:4px;top:.42em;width:12px;height:12px;background:var(--yellow);border:2px solid var(--wine);transform:rotate(45deg);border-radius:3px}
+.rg-vt{font-size:20px;font-weight:600;color:var(--wine-700);margin-bottom:12px}
+.rg-video{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#EADBD3;border:3px solid var(--yellow);box-shadow:0 26px 54px -36px rgba(62,26,51,.5)}
+.rg-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.rg-btn{margin-top:20px}
+@media (min-width:960px){.rg-grid{grid-template-columns:1fr 1fr;gap:56px;align-items:center}}
 
 /* Kajabi: sin menú ni pie de la plataforma */
 #section-header,#section-footer,.announcements{display:none!important}
