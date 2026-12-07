@@ -1183,14 +1183,15 @@ picture img,.photo img{width:100%;height:100%;object-fit:cover}
 .rp-player.has-facade::before,.rp-player.has-facade::after{display:none}
 .rp-facade{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:var(--wine-800);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rp-facade img{width:100%;height:100%;object-fit:cover;display:block}
-.rp-play{position:absolute;left:5%;bottom:8%;display:inline-flex;align-items:center;gap:10px;padding:7px 18px 7px 7px;border-radius:999px;background:var(--wine-700);color:#FFF6EC;font-size:15px;font-weight:600;letter-spacing:.04em;box-shadow:0 14px 30px -12px rgba(40,14,32,.75);transition:transform .2s ease,background .2s ease}
-.rp-play-ico{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--yellow)}
-.rp-play-ico svg{width:18px;height:18px;fill:var(--wine-800);margin-left:3px}
-.rp-facade:hover .rp-play,.rp-facade:focus-visible .rp-play{transform:scale(1.05);background:var(--wine-800)}
+/* Botón de play grande y centrado; toda la imagen es el botón. Overlay negro al 20 % para que destaque */
+.rp-facade::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.2);transition:background-color .3s}
+.rp-play{position:absolute;left:50%;top:50%;z-index:1;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#fff;box-shadow:0 12px 32px -8px rgba(0,0,0,.45);transform:translate(-50%,-50%);transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.rp-play svg{width:46%;height:46%;fill:#7E4166;margin-left:8%}
+.rp-facade:hover .rp-play,.rp-facade:focus-visible .rp-play{transform:translate(-50%,-50%) scale(1.08);box-shadow:0 16px 40px -8px rgba(0,0,0,.55)}
+.rp-facade:hover::after{background:rgba(0,0,0,.26)}
 .rp-facade:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
-@media (max-width:759px){.rp-play{bottom:4.5%;gap:7px;padding:3px 11px 3px 3px;font-size:12px}.rp-play-ico{width:28px;height:28px}.rp-play-ico svg{width:14px;height:14px}}
-@media (min-width:1000px){.rp-play{gap:12px;padding:8px 22px 8px 8px;font-size:17px}.rp-play-ico{width:48px;height:48px}.rp-play-ico svg{width:21px;height:21px}}
-@media (max-width:359px){.rp-play{left:4.5%;bottom:5%;padding:3px}.rp-play-t{display:none}.rp-play-ico{width:30px;height:30px}}
+@media (min-width:768px){.rp-play{width:96px;height:96px}}
+@media (prefers-reduced-motion:reduce){.rp-play,.rp-facade::after{transition:none}}
 
 /* ═════ Replay · ajustes 2026-12-05 (tarde) ═════ */
 /* Hero: la línea de las anfitrionas va completa en su propio renglón */
