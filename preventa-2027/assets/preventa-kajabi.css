@@ -1183,9 +1183,9 @@ picture img,.photo img{width:100%;height:100%;object-fit:cover}
 .rp-player.has-facade::before,.rp-player.has-facade::after{display:none}
 .rp-facade{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:var(--wine-800);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rp-facade img{width:100%;height:100%;object-fit:cover;display:block}
-/* Botón de play grande y centrado; toda la imagen es el botón. Overlay negro al 20 % para que destaque */
+/* Botón de play grande, centrado sobre la foto de la niña (mitad derecha de la miniatura, 59–100 % del ancho); toda la imagen es el botón. Overlay negro al 20 % para que destaque */
 .rp-facade::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.2);transition:background-color .3s}
-.rp-play{position:absolute;left:50%;top:50%;z-index:1;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#fff;box-shadow:0 12px 32px -8px rgba(0,0,0,.45);transform:translate(-50%,-50%);transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.rp-play{position:absolute;left:79.5%;top:50%;z-index:1;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#fff;box-shadow:0 12px 32px -8px rgba(0,0,0,.45);transform:translate(-50%,-50%);transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
 .rp-play svg{width:46%;height:46%;fill:#7E4166;margin-left:8%}
 .rp-facade:hover .rp-play,.rp-facade:focus-visible .rp-play{transform:translate(-50%,-50%) scale(1.08);box-shadow:0 16px 40px -8px rgba(0,0,0,.55)}
 .rp-facade:hover::after{background:rgba(0,0,0,.26)}
